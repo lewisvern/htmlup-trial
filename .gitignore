@@ -1,0 +1,7 @@
+# Editor and OS clutter
+.vs/
+.vscode/
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
