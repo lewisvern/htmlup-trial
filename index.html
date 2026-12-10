@@ -99,26 +99,13 @@
 						<!-- Contact -->
 							<article id="contact">
 								<h2 class="major">Contact</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="text" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="4"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</form>
+								<p>The best way to reach me is by email.</p>
+								<!-- The address is assembled by the script at the bottom of this page so that
+								     spam bots scanning the page source don't find it. -->
+								<ul class="actions">
+									<li><a class="button primary icon solid fa-envelope" id="email-link" data-user="quondam0" data-domain="gmail.com">Email me</a></li>
+								</ul>
+								<p id="email-text">quondam0 [at] gmail [dot] com</p>
 								<ul class="icons">
 									<li><a href="https://twitter.com/starvingscience" class="icon brands fa-twitter"></a></li>
 									<li><a href="https://www.researchgate.net/profile/Vern-Lewis-2" class="fab fa-researchgate" style="color:black"></a></li>
@@ -386,6 +373,17 @@ print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				// Build the email link from its parts so the full address never appears in the page source.
+				(function() {
+					var link = document.getElementById('email-link');
+					var text = document.getElementById('email-text');
+					if (!link) return;
+					var address = link.getAttribute('data-user') + '@' + link.getAttribute('data-domain');
+					link.setAttribute('href', 'mailto:' + address + '?subject=' + encodeURIComponent('Message from vernlewis.ca'));
+					if (text) text.textContent = address;
+				})();
+			</script>
 
 	</body>
 </html>
